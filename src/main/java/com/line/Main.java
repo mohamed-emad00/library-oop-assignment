@@ -1,17 +1,122 @@
 package com.line;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
+import com.line.item.Book;
+import com.line.item.DVD;
+import com.line.item.LibraryItem;
+import com.line.item.Magazine;
+import com.line.library.Library;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
-        }
+import java.util.Scanner;
+
+
+public class Main {
+
+    public static void printMenu(){
+        System.out.println("1. Add item");
+        System.out.println("2. Register member");
+        System.out.println("3. Display items");
+        System.out.println("4. Display members");
+        System.out.println("5. Borrow item");
+        System.out.println("6. Return item");
+        System.out.println("0. Exit");
+        System.out.println("--------------------------");
+    }
+    public static void printAvailableItemTypes(){
+        System.out.println("1. Book");
+        System.out.println("2. Magazine");
+        System.out.println("3. DVD");
+    }
+    public static void printAvailableMemberTypes(){
+        System.out.println("1. Student");
+        System.out.println("2. Teacher");
+    }
+
+    static void main() {
+        final Scanner scan = new Scanner(System.in);
+        final Library library = new Library();
+        byte option;
+        do{
+            printMenu();
+            System.out.print("Enter the option: ");
+            option = scan.nextByte();
+            scan.nextLine();
+            switch (option){
+                case 1:
+                    printAvailableItemTypes();
+                    System.out.print("Enter the option to choose the type of item: ");
+                    byte itemTypeOption;
+                    itemTypeOption = scan.nextByte();
+                    scan.nextLine();
+                    LibraryItem libraryItem = null;
+                    long id;
+                    String title;
+                    switch (itemTypeOption){
+                        case 1:
+                            System.out.println("Enter the book info:-");
+                            System.out.print("Enter the book id: ");
+                            id = scan.nextLong();
+                            scan.nextLine();
+                            System.out.print("Enter the book title: ");
+                            title = scan.nextLine();
+                            System.out.print("Enter the book author: ");
+                            String author = scan.nextLine();
+                            libraryItem = new Book(id,title,author);
+                            break;
+                        case 2:
+                            System.out.println("Enter the magazine info:-");
+                            System.out.print("Enter the magazine id: ");
+                            id = scan.nextLong();
+                            scan.nextLine();
+                            System.out.print("Enter the magazine title: ");
+                            title = scan.nextLine();
+                            System.out.print("Enter the magazine issue number: ");
+                            long issueNumber = scan.nextLong();
+                            scan.nextLine();
+                            libraryItem = new Magazine(id,title,issueNumber);
+                            break;
+                        case 3:
+                            System.out.println("Enter the DVD info:-");
+                            System.out.print("Enter the DVD id: ");
+                            id = scan.nextLong();
+                            scan.nextLine();
+                            System.out.print("Enter the DVD title: ");
+                            title = scan.nextLine();
+                            System.out.print("Enter the DVD duration: ");
+                            int duration = scan.nextInt();
+                            scan.nextLine();
+                            libraryItem = new DVD(id,title,duration);
+                            break;
+                        default:
+                            System.out.println("Invalid type option");
+                    }
+                    if(library.addItem(libraryItem)){
+                        System.out.println("the item added successfully with detail:-\n" +libraryItem.getSummary());
+                    }else{
+                        System.out.println("the item cannot be added");
+                    }
+                    break;
+                case 2:
+
+
+
+
+
+                    break;
+                case 3:
+                    break;
+                case 4:
+                    break;
+                case 5:
+                    break;
+                case 6:
+                    break;
+                case 0:
+                    System.out.println("Thank you for using our system GoodBye ( - v - )");
+                    break;
+                default:
+                    System.out.println("Invalid option");
+            }
+        }while (option != 0);
+
     }
 }
