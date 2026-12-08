@@ -5,6 +5,9 @@ import com.line.item.DVD;
 import com.line.item.LibraryItem;
 import com.line.item.Magazine;
 import com.line.library.Library;
+import com.line.member.Member;
+import com.line.member.Student;
+import com.line.member.Teacher;
 
 import java.util.Scanner;
 
@@ -43,9 +46,8 @@ public class Main {
             switch (option){
                 case 1:
                     printAvailableItemTypes();
-                    System.out.print("Enter the option to choose the type of item: ");
-                    byte itemTypeOption;
-                    itemTypeOption = scan.nextByte();
+                    System.out.print("Enter the option to choose between types of items: ");
+                    byte itemTypeOption = scan.nextByte();
                     scan.nextLine();
                     LibraryItem libraryItem = null;
                     long id;
@@ -89,18 +91,52 @@ public class Main {
                         default:
                             System.out.println("Invalid type option");
                     }
-                    if(library.addItem(libraryItem)){
+                    if(libraryItem != null && library.addItem(libraryItem)){
                         System.out.println("the item added successfully with detail:-\n" +libraryItem.getSummary());
                     }else{
                         System.out.println("the item cannot be added");
                     }
                     break;
                 case 2:
-
-
-
-
-
+                    printAvailableMemberTypes();
+                    System.out.print("Enter the option to choose between member types: ");
+                    byte memberOption = scan.nextByte();
+                    scan.nextLine();
+                    Member member = null;
+                    long memberId;
+                    String memberName;
+                    switch(memberOption){
+                        case 1:
+                            System.out.println("Enter the student info :-");
+                            System.out.print("Enter the student id: ");
+                            memberId = scan.nextLong();
+                            scan.nextLine();
+                            System.out.print("Enter the student name: ");
+                            memberName = scan.nextLine();
+                            System.out.print("Enter the student grade: ");
+                            int grade = scan.nextInt();
+                            scan.nextLine();
+                            member = new Student(memberId,memberName,grade);
+                            break;
+                        case 2:
+                            System.out.println("Enter the teacher info:-");
+                            System.out.print("Enter the teacher id: ");
+                            memberId = scan.nextLong();
+                            scan.nextLine();
+                            System.out.print("Enter the teacher name: ");
+                            memberName = scan.nextLine();
+                            System.out.print("Enter the teacher department: ");
+                            String department = scan.nextLine();
+                            member = new Teacher(memberId,memberName,department);
+                            break;
+                        default:
+                            System.out.println("Invalid option");
+                    }
+                    if(member != null && library.registerMember(member)){
+                        System.out.println("the member successfully registered with info:-\n" + member.getSummary());
+                    }else{
+                        System.out.println("the member failed to register");
+                    }
                     break;
                 case 3:
                     break;

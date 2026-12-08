@@ -4,9 +4,9 @@ import com.line.item.LibraryItem;
 import com.line.member.Member;
 
 public class Library {
-    private LibraryItem[] libraryItems = new LibraryItem[10];
+    private final LibraryItem[] libraryItems = new LibraryItem[10];
     private int itemCounter = 0;
-    private Member[] members = new Member[10];
+    private final Member[] members = new Member[10];
     private int memberCounter = 0;
 
     public LibraryItem findItem(final long id){

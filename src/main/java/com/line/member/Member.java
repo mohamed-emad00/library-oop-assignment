@@ -49,8 +49,8 @@ public abstract class Member {
     }
     public String getSummary() {
         return "Id: " + this.id + " -name: " + this.name
-        + " -type: " + type + " held count out of limit: " + noHeld + "/" + borrowingLimit
-                + " get extra details: ";
+        + " -type: " + type + " -held count out of limit: " + noHeld + "/" + borrowingLimit
+                + " get extra details: " + getExtraDetail();
     }
     public String getExtraDetail(){
         return "";

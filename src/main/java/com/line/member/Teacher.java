@@ -2,7 +2,7 @@ package com.line.member;
 
 public class Teacher extends Member{
     private String department;
-    public Teacher(final long id,final String name , String department){
+    public Teacher(final long id,final String name ,final String department){
         super(id,name,MemberTypes.TEACHER,5);
         this.department = department;
     }
