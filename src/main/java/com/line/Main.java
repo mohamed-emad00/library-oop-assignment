@@ -94,7 +94,7 @@ public class Main {
                     if(libraryItem != null && library.addItem(libraryItem)){
                         System.out.println("the item added successfully with detail:-\n" +libraryItem.getSummary());
                     }else{
-                        System.out.println("the item cannot be added");
+                        System.out.println("the Entered item cannot be added");
                     }
                     break;
                 case 2:
@@ -135,16 +135,46 @@ public class Main {
                     if(member != null && library.registerMember(member)){
                         System.out.println("the member successfully registered with info:-\n" + member.getSummary());
                     }else{
-                        System.out.println("the member failed to register");
+                        System.out.println("the Entered member failed to register");
                     }
                     break;
                 case 3:
+                    library.displayItems();
                     break;
                 case 4:
+                    library.displayMembers();
                     break;
                 case 5:
+                    System.out.println("-----------BORROW---------------");
+                    System.out.print("Enter the member id to borrow the item: ");
+                    long memberIdToBorrow = scan.nextLong();
+                    scan.nextLine();
+                    System.out.print("Enter the item id: ");
+                    long itemIdToBorrow = scan.nextLong();
+                    scan.nextLine();
+                    if(library.borrowItem(memberIdToBorrow,itemIdToBorrow)){
+                        System.out.println("successfully borrowed the item to the member");
+                    }else{
+                        System.out.println("failed to borrow the the item to the member");
+                    }
                     break;
                 case 6:
+                    System.out.println("------------RETURN------------");
+                    System.out.print("Enter the member id to return the item: ");
+                    long memberIdToReturn = scan.nextLong();
+                    scan.nextLine();
+                    System.out.print("Enter the item id: ");
+                    long itemIdToReturn = scan.nextLong();
+                    scan.nextLine();
+                    System.out.print("Enter the number of late days: ");
+                    int noLateDays = scan.nextInt();
+                    scan.nextLine();
+                    double fee = library.returnItem(memberIdToReturn,itemIdToReturn,noLateDays);
+                    if( fee >= 0){
+                        System.out.println("Fee: " + fee + " EGP");
+                    }else {
+                        System.out.println("Failed to return the item from the member");
+                    }
                     break;
                 case 0:
                     System.out.println("Thank you for using our system GoodBye ( - v - )");

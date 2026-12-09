@@ -19,7 +19,7 @@ public class Student extends Member {
     @Override
     public boolean validateExtraAttributes(){
         if(grade < 1 || grade > 12){
-            System.out.println("grade must be between 1 to 12");
+            System.out.println("Invalid grade\nmust be between 1 to 12");
             return false;
         }
         return true;

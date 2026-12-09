@@ -62,7 +62,7 @@ public class Library {
             return false;
         }
         if(member.getId() <= 0 ){
-            System.out.println("member id must be greater than or equal zero");
+            System.out.println("member id must be greater than zero");
             return false;
         }
         if(findMember(member.getId()) != null){
@@ -116,7 +116,7 @@ public class Library {
             return -1;
         }
         if(daysLate < 0){
-            System.out.println("days late must be greater than or equal zero");
+            System.out.println("the late days must be greater than or equal zero");
             return -1;
         }
         if( item.getCurrentBorrowerId() != member.getId() ){
